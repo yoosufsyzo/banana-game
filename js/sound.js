@@ -12,6 +12,7 @@
  *
  * CIS046-3 Software for Enterprise
  * Code written with help from Claude (AI assistant, Anthropic) and reviewed by the student.
+ * https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
  */
 
 // Note frequencies in Hz (how high the note is). 0 = silence.
