@@ -1,0 +1,17 @@
+# Files Git should NOT upload to GitHub
+
+# Java build output (IntelliJ/Maven make these; they can always be rebuilt)
+backend/target/
+
+# Your MySQL password – never upload passwords!
+backend/src/main/resources/secrets.properties
+
+# H2 database files (made when running with the h2 profile)
+backend/data/
+
+# Editor / OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
