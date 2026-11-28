@@ -14,7 +14,7 @@ const CONFIG = {
 
   // true  = use the temporary "fake" backend inside the browser (backend.js → MockBackend)
   // false = talk to the real Java backend at BACKEND_URL
-  USE_MOCK_BACKEND: true,
+  USE_MOCK_BACKEND: false,
   BACKEND_URL: "http://localhost:8080/api",
 
   // The three difficulty levels.
