@@ -15,7 +15,7 @@ const CONFIG = {
   // true  = use the temporary "fake" backend inside the browser (backend.js → MockBackend)
   // false = talk to the real Java backend at BACKEND_URL
   USE_MOCK_BACKEND: false,
-  BACKEND_URL: "http://localhost:8080/api",
+  BACKEND_URL: "http://127.0.0.1:8080/api",
 
   // The three difficulty levels.
   // puzzles = how many puzzles one game has. The game ends after that many puzzles,
