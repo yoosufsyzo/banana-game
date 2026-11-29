@@ -64,4 +64,13 @@ public class SessionService {
         return users.findById(id).orElseThrow(() ->
                 new ApiException(HttpStatus.UNAUTHORIZED, "Your session has expired. Please log in again."));
     }
+
+    // Only for admin pages. 401 if not logged in, 403 if logged in but not an admin.
+    public User requireAdmin(HttpServletRequest request) {
+        User user = requireUser(request);
+        if (!user.isAdmin()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Only admins can do that.");
+        }
+        return user;
+    }
 }
