@@ -66,6 +66,19 @@
       <scope>runtime</scope>
     </dependency>
 
+    <!-- Sending the 6-digit sign-up code by email (Gmail SMTP) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-mail</artifactId>
+    </dependency>
+
+    <!-- Checking "Sign in with Google" tokens from Google -->
+    <dependency>
+      <groupId>com.google.api-client</groupId>
+      <artifactId>google-api-client</artifactId>
+      <version>2.7.2</version>
+    </dependency>
+
     <!-- Automated tests -->
     <dependency>
       <groupId>org.springframework.boot</groupId>

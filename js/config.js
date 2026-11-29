@@ -16,6 +16,8 @@ const CONFIG = {
   // false = talk to the real Java backend at BACKEND_URL
   USE_MOCK_BACKEND: false,
   BACKEND_URL: "http://127.0.0.1:8080/api",
+  // Public Google OAuth Client ID (it is not a secret). Needed for "Sign in with Google".
+  GOOGLE_CLIENT_ID: "1043319707373-ujacl8cto9kd8qok68qa9a0urjih9ark.apps.googleusercontent.com",
 
   // The three difficulty levels.
   // puzzles = how many puzzles one game has. The game ends after that many puzzles,

@@ -64,6 +64,8 @@ nav { display: flex; gap: 6px; }
 .switch { font-size: 14px; text-align: center; }
 .switch a { color: var(--blue); font-weight: 600; }
 .divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 18px 0; }
+/* Google draws its button inside this box; keep room for it */
+.google-btn-slot { display: flex; justify-content: center; min-height: 44px; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .g-icon { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #4285F4; color: #4285F4; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 

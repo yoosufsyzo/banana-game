@@ -62,14 +62,22 @@
           <label>Email <input name="email" type="email" autocomplete="email"></label>
           <label>Password <input name="password" type="password" autocomplete="new-password"></label>
           <label>Confirm password <input name="confirm" type="password" autocomplete="new-password"></label>
-          <button type="submit" class="btn btn-primary full">Create account</button>
+
+          <!-- Step 2: shown after the code has been emailed -->
+          <div id="code-box" class="hidden">
+            <label>6-digit code from your email
+              <input name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+            </label>
+            <p class="switch"><a href="#" id="resend-code">Send me a new code</a></p>
+          </div>
+
+          <button id="register-btn" type="submit" class="btn btn-primary full">Send verification code</button>
           <p class="switch">Already have an account? <a href="#" id="show-login">Log in</a></p>
         </form>
 
         <div class="divider">or</div>
-        <button id="google-btn" class="btn btn-outline full">
-          <span class="g-icon">G</span> Continue with Google
-        </button>
+        <!-- Google draws its own "Sign in with Google" button in here (see initGoogleSignIn in auth.js) -->
+        <div id="google-btn" class="google-btn-slot"></div>
         <p id="auth-message" class="message hidden"></p>
       </div>
     </div>
@@ -211,6 +219,9 @@
   </section>
 
   <!-- Scripts: order matters, because later files use things from earlier ones -->
+  <!-- Google's sign-in script. When it has loaded, it calls initGoogleSignIn() (auth.js) -->
+  <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
+
   <script src="js/config.js"></script>
   <script src="js/cookies.js"></script>
   <script src="js/bananaApi.js"></script>

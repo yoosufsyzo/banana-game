@@ -11,9 +11,24 @@
  */
 
 const Backend = {
-  async register(username, email, password) {
+  // Sign-up step 1: ask the server to email a 6-digit code
+  async sendCode(email) {
+    if (CONFIG.USE_MOCK_BACKEND) return { message: "Mock mode: no email is sent." };
+    return callServer("/auth/send-code", "POST", { email });
+  },
+
+  // Sign-up step 2: send everything plus the code. Does NOT log the player in.
+  async register(username, email, password, code) {
     if (CONFIG.USE_MOCK_BACKEND) return MockBackend.register(username, email, password);
-    return callServer("/auth/register", "POST", { username, email, password });
+    return callServer("/auth/register", "POST", { username, email, password, code });
+  },
+
+  // Sign in with Google: the credential is the ID token Google gave the browser
+  async googleLogin(credential) {
+    if (CONFIG.USE_MOCK_BACKEND) {
+      throw new Error("Google sign-in needs the Java backend. Set USE_MOCK_BACKEND to false in config.js.");
+    }
+    return callServer("/auth/google", "POST", { credential });
   },
 
   async login(username, password) {
@@ -65,13 +80,13 @@ async function callServer(path, method = "GET", body) {
     throw new Error("Can't connect to the game server. Is it running?");
   }
 
-  if (response.status === 401) {
-    throw new Error("Your session has expired. Please log in again.");
-  }
-
+  // Read the message first, so a 401 from "wrong password" shows the real reason
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.message || "Something went wrong on the server.");
+    const fallback = response.status === 401
+      ? "Your session has expired. Please log in again."
+      : "Something went wrong on the server.";
+    throw new Error(data.message || fallback);
   }
   return data;
 }
