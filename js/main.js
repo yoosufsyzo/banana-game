@@ -21,11 +21,16 @@ function showScreen(screenId) {
   document.getElementById("main-nav").classList.toggle("hidden", screenId === "game-screen");
 
   if (screenId === "leaderboard-screen") showLeaderboard();
+  if (screenId === "admin-screen") loadAdminPlayers(); // admin.js
 }
 
 function onLoggedIn(user) {
   document.getElementById("user-name").textContent = user.username;
   document.getElementById("user-avatar").textContent = user.username.charAt(0).toUpperCase();
+  // Only admins see the Admin button. The server checks again on every admin request.
+  document.querySelectorAll(".admin-only").forEach(btn => {
+    btn.classList.toggle("hidden", user.role !== "ADMIN");
+  });
   document.getElementById("topbar").classList.remove("hidden");
   showScreen("levels-screen");
 }
