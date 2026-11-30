@@ -17,6 +17,8 @@ import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -222,5 +224,27 @@ class BananaGameApiTest {
         mvc.perform(post("/api/auth/logout").session(session))
                 .andExpect(status().isNoContent());
         assertThat(session.isInvalid()).isTrue();
+    }
+
+    @Test
+    void adminCanChangeRolesAndDeletePlayersButNotThemselves() throws Exception {
+        MockHttpSession admin = register("boss");
+        User bossUser = users.findByUsernameIgnoreCase("boss").orElseThrow();
+        bossUser.makeAdmin();
+        users.save(bossUser);
+        register("victim");
+        Long victimId = users.findByUsernameIgnoreCase("victim").orElseThrow().getId();
+
+        mvc.perform(patch("/api/admin/users/" + victimId + "/role").session(admin)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"role\":\"ADMIN\"}"))
+                .andExpect(status().isNoContent());
+        assertThat(users.findByUsernameIgnoreCase("victim").orElseThrow().getRole()).isEqualTo(UserRole.ADMIN);
+
+        mvc.perform(delete("/api/admin/users/" + bossUser.getId()).session(admin))
+                .andExpect(status().isBadRequest());
+
+        mvc.perform(delete("/api/admin/users/" + victimId).session(admin))
+                .andExpect(status().isNoContent());
+        assertThat(users.findByUsernameIgnoreCase("victim")).isEmpty();
     }
 }

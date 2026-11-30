@@ -21,6 +21,8 @@
     <nav id="main-nav">
       <button class="nav-btn" data-screen="levels-screen">Play</button>
       <button class="nav-btn" data-screen="leaderboard-screen">Leaderboard</button>
+      <!-- Only admins see this button (main.js onLoggedIn) -->
+      <button class="nav-btn admin-only hidden" data-screen="admin-screen">Admin</button>
     </nav>
     <div class="user-box">
       <button id="sound-btn" class="icon-btn" title="Sound on/off">🔊</button>
@@ -218,6 +220,26 @@
     </div>
   </section>
 
+  <!-- ===== ADMIN SCREEN (only for players with role ADMIN) ===== -->
+  <section id="admin-screen" class="screen hidden">
+    <div class="page">
+      <div class="row">
+        <div>
+          <h2>Admin</h2>
+          <p class="muted">All players. The server checks that you are an admin.</p>
+        </div>
+        <button id="admin-refresh" class="btn btn-small btn-outline">Refresh</button>
+      </div>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>#</th><th>Player</th><th>Role</th><th>Games</th><th>Best score</th><th>Actions</th></tr></thead>
+          <tbody id="admin-body"></tbody>
+        </table>
+        <p id="admin-status" class="muted center"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- Scripts: order matters, because later files use things from earlier ones -->
   <!-- Google's sign-in script. When it has loaded, it calls initGoogleSignIn() (auth.js) -->
   <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
@@ -231,6 +253,7 @@
   <script src="js/leaderboard.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

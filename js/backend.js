@@ -51,6 +51,22 @@ const Backend = {
     }
   },
 
+  // ADMIN PAGE (only works for players with role ADMIN; the server checks)
+  async adminListPlayers() {
+    if (CONFIG.USE_MOCK_BACKEND) throw new Error("The admin page needs the Java backend.");
+    return callServer("/admin/users");
+  },
+
+  async adminChangeRole(userId, role) {
+    if (CONFIG.USE_MOCK_BACKEND) throw new Error("The admin page needs the Java backend.");
+    return callServer("/admin/users/" + userId + "/role", "PATCH", { role });
+  },
+
+  async adminDeletePlayer(userId) {
+    if (CONFIG.USE_MOCK_BACKEND) throw new Error("The admin page needs the Java backend.");
+    return callServer("/admin/users/" + userId, "DELETE");
+  },
+
   async saveScore(levelKey, score, correct) {
     if (CONFIG.USE_MOCK_BACKEND) return MockBackend.saveScore(levelKey, score, correct);
     return callServer("/scores", "POST", { difficulty: levelKey, score, correct });

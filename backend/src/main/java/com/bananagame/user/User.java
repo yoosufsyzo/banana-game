@@ -85,6 +85,11 @@ public class User {
         this.role = UserRole.ADMIN;
     }
 
+    // Admin page: promote or demote a player
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+
     public boolean isAdmin() {
         return role == UserRole.ADMIN;
     }
